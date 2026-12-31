@@ -1,0 +1,24 @@
+/* Provisional values. Replace them when the visual direction is agreed. */
+:root {
+  --color-bg: #fafaf7;
+  --color-text: #1a1a18;
+  --color-text-muted: #5c5c57;
+  --color-border: #deded8;
+  --color-accent: #2b4acb;
+
+  --font-sans: system-ui, sans-serif;
+
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.25rem;
+  --text-display: clamp(2.5rem, 1.5rem + 5vw, 5.5rem);
+
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 3rem;
+  --space-xl: 6rem;
+
+  --content-width: 72rem;
+  --text-width: 40rem;
+}
