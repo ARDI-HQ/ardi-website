@@ -14,6 +14,7 @@ npm run dev
 | --- | --- |
 | `npm run dev` | Start the local development server |
 | `npm run build` | Build the site into `dist/` |
+| `npm run build:samples` | Build with sample projects into `dist-samples/`, for design review |
 | `npm run preview` | Serve the built site locally |
 | `npm run check` | Check types |
 | `npm run format` | Format the code |

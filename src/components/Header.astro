@@ -1,18 +1,54 @@
+---
+import { featuredProjects } from '../data/projects';
+
+// These point at Home sections until the Work, About, and Contact pages exist.
+const links = [
+  ...(featuredProjects.length ? [{ label: 'Work', href: '/#work' }] : []),
+  { label: 'About', href: '/#about' },
+  { label: 'Contact', href: '/#contact' },
+];
+---
+
 <header class="container">
-  <a href="/" aria-label="ARDI home">
+  <a class="logo" href="/" aria-label="ARDI home">
     ARDI
   </a>
+  <nav aria-label="Main">
+    {links.map(({ label, href }) => (
+      <a href={href}>{label}</a>
+    ))}
+  </nav>
 </header>
 
 <style>
   header {
-    padding-block: var(--space-md);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: var(--space-sm);
+  }
+
+  nav {
+    display: flex;
+    gap: clamp(1rem, 3vw, 2rem);
   }
 
   a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
     color: var(--color-text);
-    font-size: var(--text-lg);
-    font-weight: 700;
+    font-weight: 500;
     text-decoration: none;
+  }
+
+  nav a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+  }
+
+  .logo {
+    font-size: 1.5rem;
+    font-weight: 700;
   }
 </style>

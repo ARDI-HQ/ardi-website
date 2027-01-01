@@ -1,0 +1,92 @@
+---
+import { Image } from 'astro:assets';
+import type { Project } from '../data/projects';
+
+interface Props {
+  projects: Project[];
+}
+
+const { projects } = Astro.props;
+---
+
+<section id="work" class="container">
+  <h2>Featured work</h2>
+  <ul>
+    {projects.map((project) => (
+      <li>
+        <Image src={project.cover} alt={project.coverAlt} />
+        <div class="text">
+          <h3>{project.name}</h3>
+          <p>{project.summary}</p>
+          <p class="meta">
+            {project.discipline}
+            {project.sample && <span>Sample project</span>}
+          </p>
+        </div>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  section {
+    padding-block: var(--space-xl);
+  }
+
+  ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-lg) var(--space-md);
+    margin: var(--space-lg) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li:first-child {
+    grid-column: 1 / -1;
+  }
+
+  li :global(img) {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  li:first-child :global(img) {
+    aspect-ratio: 2 / 1;
+  }
+
+  .text {
+    display: grid;
+    gap: 0.35rem;
+    margin-top: var(--space-sm);
+  }
+
+  h3 {
+    font-size: 1.5rem;
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem var(--space-sm);
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+
+  .meta span {
+    padding-inline: 0.5rem;
+    background: var(--color-sun);
+    color: var(--color-text);
+  }
+
+  @media (max-width: 40rem) {
+    ul {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    li:first-child :global(img) {
+      aspect-ratio: 16 / 9;
+    }
+  }
+</style>

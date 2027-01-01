@@ -1,0 +1,174 @@
+---
+import Scene from './Scene.astro';
+---
+
+<div class="slider" data-slider>
+  <div class="layer">
+    <Scene sketch />
+  </div>
+  <div class="layer reality">
+    <Scene />
+  </div>
+  <span class="label idea-label" aria-hidden="true">
+    Idea
+  </span>
+  <span class="label reality-label" aria-hidden="true">
+    Reality
+  </span>
+  {/* Revealed by the script, so visitors without JavaScript see a still image. */}
+  <input
+    type="range"
+    min="0"
+    max="100"
+    value="50"
+    aria-label="Show more of the idea or the finished scene"
+    hidden
+  />
+  <div class="handle" aria-hidden="true" hidden>
+    <svg viewBox="0 0 24 24">
+      <path d="M9 6l-6 6 6 6M15 6l6 6-6 6"></path>
+    </svg>
+  </div>
+</div>
+
+<script>
+  for (const slider of document.querySelectorAll<HTMLElement>(
+    '[data-slider]',
+  )) {
+    const input = slider.querySelector('input')!;
+    const handle = slider.querySelector<HTMLElement>('.handle')!;
+
+    const update = () => {
+      const value = input.valueAsNumber;
+      slider.style.setProperty('--split', String(value));
+      input.setAttribute(
+        'aria-valuetext',
+        `${value}% idea, ${100 - value}% reality`,
+      );
+    };
+
+    input.addEventListener('input', () => {
+      slider.classList.add('used');
+      update();
+    });
+    input.hidden = false;
+    handle.hidden = false;
+    update();
+  }
+</script>
+
+<style>
+  @property --split {
+    syntax: '<number>';
+    inherits: true;
+    initial-value: 50;
+  }
+
+  .slider {
+    --thumb: 3rem;
+    /* Matches where browsers place the centre of a range thumb. */
+    --x: calc(var(--thumb) / 2 + (100% - var(--thumb)) * var(--split) / 100);
+    position: relative;
+    height: clamp(19rem, 36vw, 62svh);
+    overflow: hidden;
+    background: var(--color-accent);
+  }
+
+  .layer {
+    position: absolute;
+    inset: 0;
+  }
+
+  .reality {
+    clip-path: inset(0 0 0 var(--x));
+  }
+
+  .label {
+    position: absolute;
+    bottom: var(--space-sm);
+    padding: 0.25rem 0.75rem;
+    background: #fff;
+    color: var(--color-text);
+    font-size: var(--text-sm);
+    font-weight: 600;
+  }
+
+  .idea-label {
+    left: var(--space-md);
+  }
+
+  .reality-label {
+    right: var(--space-md);
+  }
+
+  input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: ew-resize;
+    touch-action: pan-y;
+    appearance: none;
+  }
+
+  input::-webkit-slider-thumb {
+    appearance: none;
+    width: var(--thumb);
+    height: 62svh;
+  }
+
+  input::-moz-range-thumb {
+    width: var(--thumb);
+    height: 62svh;
+    border: 0;
+  }
+
+  .handle {
+    position: absolute;
+    inset-block: 0;
+    left: var(--x);
+    width: 4px;
+    margin-left: -2px;
+    background: #fff;
+    pointer-events: none;
+  }
+
+  .handle svg {
+    position: absolute;
+    top: 62%;
+    left: 50%;
+    width: var(--thumb);
+    max-width: none;
+    height: var(--thumb);
+    padding: 0.7rem;
+    translate: -50% -50%;
+    border-radius: 50%;
+    background: #fff;
+    fill: none;
+    stroke: var(--color-text);
+    stroke-width: 2.5;
+  }
+
+  input:focus-visible + .handle svg {
+    outline: 3px solid var(--color-text);
+    outline-offset: 3px;
+  }
+
+  [hidden] {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .slider:not(.used) {
+      animation: build 1.6s cubic-bezier(0.3, 0, 0.1, 1);
+    }
+  }
+
+  @keyframes build {
+    from {
+      --split: 100;
+    }
+  }
+</style>

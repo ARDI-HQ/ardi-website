@@ -35,6 +35,11 @@ h1 {
   letter-spacing: -0.03em;
 }
 
+h2 {
+  font-size: var(--text-title);
+  letter-spacing: -0.02em;
+}
+
 p {
   margin: 0;
   max-width: var(--text-width);
@@ -75,7 +80,23 @@ video {
   font-size: var(--text-lg);
 }
 
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  padding: var(--space-xs) var(--space-md);
+  background: var(--color-text);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.button:hover {
+  background: var(--color-accent);
+}
+
 .skip-link {
+  z-index: 1;
   position: absolute;
   top: var(--space-xs);
   left: var(--space-xs);

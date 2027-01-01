@@ -1,0 +1,291 @@
+---
+interface Props {
+  /** Draw the scene as a blueprint instead of in colour. */
+  sketch?: boolean;
+}
+
+const { sketch = false } = Astro.props;
+
+const posts = Array.from({ length: 11 }, (_, i) => {
+  const t = i / 10;
+  return { x: 590 + 260 * t, y: 455 - 160 * t * (1 - t) };
+});
+const blades = [20, 110, 200, 290];
+---
+
+<svg
+  class:list={{ sketch }}
+  viewBox="0 30 1440 520"
+  preserveAspectRatio="xMidYMid slice"
+  aria-hidden="true"
+>
+  {sketch ? (
+    <defs>
+      <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+        <path class="grid" d="M24 0H0V24" />
+      </pattern>
+    </defs>
+  ) : (
+    <defs>
+      <linearGradient id="sky" x2="0" y2="1">
+        <stop stop-color="#ff9c87" />
+        <stop offset="1" stop-color="#ffe3b0" />
+      </linearGradient>
+      <linearGradient id="sea" x2="0" y2="1">
+        <stop stop-color="#2a9fc4" />
+        <stop offset="1" stop-color="#1c5fb0" />
+      </linearGradient>
+    </defs>
+  )}
+
+  <rect
+    class="ground"
+    y="-200"
+    width="1440"
+    height="1000"
+    fill="url(#sky)"
+  ></rect>
+  {sketch && <rect class="paper" y="-200" width="1440" height="1000" />}
+
+  <circle cx="910" cy="215" r="88" fill="#fff3cb"></circle>
+  <g fill="#ffd0bd">
+    <path d="M120 190h170a24 24 0 0 0-8-46 42 42 0 0 0-78-16 34 34 0 0 0-52 20 22 22 0 0 0-32 42Z"></path>
+    <path d="M1130 150h150a22 22 0 0 0-8-42 38 38 0 0 0-70-14 30 30 0 0 0-46 18 20 20 0 0 0-26 38Z"></path>
+  </g>
+  <path
+    fill="#f48e84"
+    d="M-10 400C120 330 200 290 300 335S480 260 600 320 800 300 900 345 1120 240 1240 300 1380 320 1450 290V480H-10Z"
+  ></path>
+  <path
+    fill="#cf6478"
+    d="M-10 430C160 370 260 385 380 420S640 395 760 420 1040 365 1180 400 1360 375 1450 395V480H-10Z"
+  ></path>
+  <rect
+    class="sea"
+    x="-10"
+    y="462"
+    width="1460"
+    height="400"
+    fill="url(#sea)"
+  ></rect>
+
+  {/* Outer islands */}
+  <path
+    fill="#3b9468"
+    d="M60 474C90 430 130 418 180 420S260 440 280 474Z"
+  ></path>
+  <path
+    fill="#276e52"
+    d="M60 474C90 430 130 418 180 420 130 430 115 450 118 474Z"
+  ></path>
+  <path
+    fill="#3b9468"
+    d="M1190 474C1215 425 1270 410 1320 412S1410 440 1425 474Z"
+  ></path>
+  <path
+    fill="#276e52"
+    d="M1190 474C1215 425 1270 410 1320 412 1265 425 1245 448 1250 474Z"
+  ></path>
+  {[
+    [150, 424],
+    [185, 420],
+    [220, 428],
+    [1370, 424],
+    [888, 424],
+    [858, 440],
+    [545, 414],
+    [572, 430],
+  ].map(([x, y]) => (
+    <g>
+      <path fill="#6b3d4f" d={`M${x - 3} ${y}v-24h6v24Z`} />
+      <circle cx={x} cy={y - 36} r="19" fill="#4fae74" />
+      <path
+        fill="#338a5d"
+        d={`M${x} ${y - 55}a19 19 0 0 0 0 38 30 30 0 0 1 0-38Z`}
+      />
+    </g>
+  ))}
+  {[
+    [1260, 418],
+    [1306, 414],
+    [1030, 406],
+    [1078, 420],
+  ].map(([x, y]) => (
+    <g>
+      <rect x={x - 18} y={y - 30} width="36" height="34" fill="#fff6e6" />
+      <rect x={x - 18} y={y - 30} width="12" height="34" fill="#e6c8c5" />
+      <path fill="#e5533d" d={`M${x - 24} ${y - 30}l24-24 24 24Z`} />
+      <rect x={x + 1} y={y - 20} width="10" height="12" fill="#2a4a8f" />
+    </g>
+  ))}
+
+  {/* Lighthouse island */}
+  <path fill="#6b3d4f" d="M322 468H624L600 500H352Z"></path>
+  <path
+    fill="#3b9468"
+    d="M322 472C345 420 400 393 470 392S600 420 624 472Z"
+  ></path>
+  <path
+    fill="#276e52"
+    d="M322 472C345 420 400 393 470 392 420 412 405 445 410 472Z"
+  ></path>
+  <path fill="#fff6e6" d="M438 396H502L490 215H450Z"></path>
+  <path fill="#e5533d" d="M441.700 340H498.300L495.600 300H444.400Z"></path>
+  <path fill="#e5533d" d="M446.700 265H493.300L491.600 240H448.400Z"></path>
+  <path class="shade" d="M438 396H460L464 215H450Z"></path>
+  <path fill="#17163a" d="M462 396V374a8 8 0 0 1 16 0V396Z"></path>
+  <rect x="455" y="178" width="30" height="30" fill="#ffd65c"></rect>
+  <rect x="442" y="206" width="56" height="10" fill="#17163a"></rect>
+  <path fill="#e5533d" d="M447 180L470 152 493 180Z"></path>
+
+  {/* Windmill island */}
+  <path fill="#6b3d4f" d="M816 468H1142L1118 500H842Z"></path>
+  <path
+    fill="#3b9468"
+    d="M816 472C845 425 890 400 960 398S1115 425 1142 472Z"
+  ></path>
+  <path
+    fill="#276e52"
+    d="M816 472C845 425 890 400 960 398 905 415 885 445 890 472Z"
+  ></path>
+  <path fill="#fff6e6" d="M932 404H988L978 285H942Z"></path>
+  <path class="shade" d="M932 404H952L956 285H942Z"></path>
+  <path fill="#e5533d" d="M937 287A23 23 0 0 1 983 287Z"></path>
+  <path fill="#17163a" d="M952 404V382a8 8 0 0 1 16 0V404Z"></path>
+  <g transform="translate(960 280)">
+    <g class="sails">
+      {blades.map((angle) => (
+        <g transform={`rotate(${angle})`}>
+          <rect x="0" y="-92" width="18" height="74" fill="#ffd65c" />
+          <path class="line" d="M0 0V-94M0-43H18M0-67H18" />
+        </g>
+      ))}
+    </g>
+    <circle r="7" fill="#17163a"></circle>
+  </g>
+
+  {/* Bridge */}
+  <path fill="#6b3d4f" d="M590 453Q720 373 850 453V469Q720 389 590 469Z"></path>
+  <path class="line" d="M590 431Q720 351 850 431"></path>
+  {posts.map(({ x, y }) => (
+    <path class="line" d={`M${x} ${y}v-24`} />
+  ))}
+
+  {/* Walker */}
+  <g transform="translate(772 420)">
+    <path fill="#17163a" d="M-7-14h6L-5 1h-5ZM1-14h6L10 1H5Z"></path>
+    <rect x="-14" y="-33" width="9" height="16" rx="3" fill="#2347d9"></rect>
+    <rect x="-7" y="-36" width="14" height="24" rx="5" fill="#ffd65c"></rect>
+    <circle cy="-44" r="8" fill="#8a4a3c"></circle>
+    <path fill="#e5533d" d="M-9-45a9 9 0 0 1 18 0h5v3H-9Z"></path>
+  </g>
+
+  {/* Balloon */}
+  <path class="line" d="M698 205L708 226M742 205L732 226"></path>
+  <path
+    fill="#e5533d"
+    d="M720 70C768 70 792 102 788 137 784 170 752 190 742 206H698C688 190 656 170 652 137 648 102 672 70 720 70Z"
+  ></path>
+  <path
+    fill="#ffd65c"
+    d="M720 70C745 70 758 102 755 137 752 170 737 190 732 206H708C703 190 688 170 685 137 682 102 695 70 720 70Z"
+  ></path>
+  <path
+    class="shade"
+    d="M720 70C672 70 648 102 652 137 656 170 688 190 698 206H708C690 185 668 165 670 132 672 100 690 80 720 70Z"
+  ></path>
+  <path fill="#6b3d4f" d="M705 226H735L732 246H708Z"></path>
+
+  {/* Boat */}
+  <g fill="#8fd6e0" class="glints">
+    <rect x="880" y="512" width="110" height="5" rx="2.500"></rect>
+    <rect x="920" y="528" width="60" height="5" rx="2.500"></rect>
+    <rect x="1180" y="506" width="90" height="5" rx="2.500"></rect>
+    <rect x="200" y="506" width="90" height="5" rx="2.500"></rect>
+    <rect x="590" y="520" width="50" height="5" rx="2.500"></rect>
+  </g>
+  <path fill="#fff6e6" d="M724 492V422L772 492Z"></path>
+  <path fill="#ffc9b8" d="M716 492V436L682 492Z"></path>
+  <path fill="#e5533d" d="M670 497H782L760 524H692Z"></path>
+
+  {sketch && (
+    <g class="notes">
+      <path d="M398 152V396M390 152H406M390 396H406M470 130V410" />
+      <path d="M652 48H788M652 40V56M788 40V56M720 56V260M636 137H804" />
+      <circle cx="960" cy="280" r="100" />
+      <circle cx="910" cy="215" r="112" />
+      <path d="M590 486H850M590 478V494M850 478V494" />
+    </g>
+  )}
+</svg>
+
+<style>
+  svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .line {
+    fill: none;
+    stroke: #17163a;
+    stroke-width: 3;
+  }
+
+  .shade {
+    fill: #6b2447;
+    opacity: 0.2;
+  }
+
+  .sketch :is(path, rect, circle) {
+    fill: #2347d9;
+    stroke: #fff;
+    stroke-width: 1.6;
+  }
+
+  .sketch .ground {
+    stroke: none;
+  }
+
+  .sketch .paper {
+    fill: url('#grid');
+    stroke: none;
+  }
+
+  .sketch .grid {
+    fill: none;
+    stroke-width: 0.5;
+    opacity: 0.4;
+  }
+
+  .sketch .line {
+    fill: none;
+  }
+
+  .sketch .shade {
+    fill: none;
+    opacity: 0.6;
+  }
+
+  .sketch .glints {
+    display: none;
+  }
+
+  .sketch .notes * {
+    fill: none;
+    stroke: #ffd65c;
+    stroke-width: 1.2;
+    stroke-dasharray: 6 4;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .sails {
+      animation: turn 24s linear infinite;
+    }
+  }
+
+  @keyframes turn {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+</style>

@@ -9,6 +9,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "build:samples": "astro build --mode samples --outDir dist-samples",
     "preview": "astro preview",
     "check": "astro check",
     "format": "prettier --write .",
