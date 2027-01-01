@@ -158,3 +158,6 @@ vite.config.ts.timestamp-*
 
 # Wrangler (Cloudflare) local files
 .wrangler/
+
+# Local build with sample projects
+dist-samples/
